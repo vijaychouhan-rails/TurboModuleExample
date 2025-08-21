@@ -13,6 +13,7 @@ import com.facebook.react.defaults.DefaultReactNativeHost
 import com.nativelocalstorage.NativeLocalStoragePackage
 import com.nativemath.NativeMathPackage
 import com.nativecalculator.NativeCalculatorPackage
+import com.turbobluetooth.NativeBluetoothPackage
 
 class MainApplication : Application(), ReactApplication {
 
@@ -25,6 +26,7 @@ class MainApplication : Application(), ReactApplication {
               add(NativeLocalStoragePackage())
               add(NativeMathPackage())
               add(NativeCalculatorPackage())
+              add(NativeBluetoothPackage()) // Add your custom package here
             }
 
         override fun getJSMainModuleName(): String = "index"

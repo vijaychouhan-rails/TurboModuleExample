@@ -1,4 +1,4 @@
-import React, { use, useEffect } from 'react';
+import React, { use, useEffect, useState } from 'react';
 import {
   SafeAreaView,
   StyleSheet,
@@ -6,16 +6,21 @@ import {
   TextInput,
   Button,
   View,
+  Alert,
 } from 'react-native';
 
 import NativeLocalStorage from './specs/NativeLocalStorage';
 import NativeMath from './specs/NativeMath';
 import NativeCalculator from './specs/NativeCalculator';
+import NativeBluetooth from './specs/NativeBluetooth';
 
 const EMPTY = '<empty>';
 
 function App(): React.JSX.Element {
   const [value, setValue] = React.useState<string | null>(null);
+  const [devices, setDevices] = useState<{ name: string; address: string }[]>(
+    [],
+  );
 
   const [editingValue, setEditingValue] = React.useState<string | null>(null);
 
@@ -38,6 +43,19 @@ function App(): React.JSX.Element {
     NativeLocalStorage?.removeItem('myKey');
     setValue('');
   }
+
+  const scan = async () => {
+    try {
+      const list = await NativeBluetooth.scanDevices();
+      setDevices(list);
+    } catch (e) {
+      Alert.alert(
+        'Error',
+        'Failed to scan Bluetooth devices. Please check your permissions.',
+      );
+      console.error(e);
+    }
+  };
 
   const number = 7;
   const squared = NativeMath.square(number);
@@ -62,6 +80,16 @@ function App(): React.JSX.Element {
       </Text>
       <Text>Subs {subtract}</Text>
       <Text>Mult {multiply}</Text>
+
+      <Button title="Scan Bluetooth Devices" onPress={scan} />
+      {devices.map(d => (
+        <View key={d.address} style={{ marginTop: 10 }}>
+          <Text>
+            {d.name} ({d.address})
+          </Text>
+          {/* <Button title="Connect" onPress={() => connect(d.address)} /> */}
+        </View>
+      ))}
     </View>
   );
 
